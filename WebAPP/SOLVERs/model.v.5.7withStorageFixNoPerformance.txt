@@ -366,7 +366,8 @@ s.t. AAC1_AN{r in REGION, t in TECHNOLOGY_AN, y in YEAR}:
     = TotalTechnologyAnnualActivity[r,t,y];
 
 # Annual activity upper and lower limits (all technologies)
-s.t. AAC2_TotalAnnualTechnologyActivityUpperLimit{r in REGION, t in TECHNOLOGY, y in YEAR}:
+s.t. AAC2_TotalAnnualTechnologyActivityUpperLimit{r in REGION, t in TECHNOLOGY, y in YEAR:
+     TotalTechnologyAnnualActivityUpperLimit[r,t,y] <> -1}:
     TotalTechnologyAnnualActivity[r,t,y]
     <= TotalTechnologyAnnualActivityUpperLimit[r,t,y];
 
@@ -386,7 +387,8 @@ s.t. TAC1_TotalModelHorizonTechnologyActivity{r in REGION, t in TECHNOLOGY}:
     sum{y in YEAR} TotalTechnologyAnnualActivity[r,t,y]
     = TotalTechnologyModelPeriodActivity[r,t];
 
-s.t. TAC2_TotalModelHorizonTechnologyActivityUpperLimit{r in REGION, t in TECHNOLOGY}:
+s.t. TAC2_TotalModelHorizonTechnologyActivityUpperLimit{r in REGION, t in TECHNOLOGY:
+     TotalTechnologyModelPeriodActivityUpperLimit[r,t] <> -1}:
     sum{y in YEAR} TotalTechnologyAnnualActivity[r,t,y]
     <= TotalTechnologyModelPeriodActivityUpperLimit[r,t];
 
@@ -508,14 +510,16 @@ s.t. CAa4_AN_Constraint_Capacity{r in REGION, t in TECHNOLOGY_AN, y in YEAR}:
 s.t. CC1_UndiscountedCapitalInvestment{r in REGION, t in TECHNOLOGY, y in YEAR}:
     CapitalCost[r,t,y] * NewCapacity[r,t,y] = CapitalInvestment[r,t,y];
 
-s.t. NCC1_TotalAnnualMaxNewCapacityConstraint{r in REGION, t in TECHNOLOGY, y in YEAR}:
+s.t. NCC1_TotalAnnualMaxNewCapacityConstraint{r in REGION, t in TECHNOLOGY, y in YEAR:
+     TotalAnnualMaxCapacityInvestment[r,t,y] <> -1}:
     NewCapacity[r,t,y] <= TotalAnnualMaxCapacityInvestment[r,t,y];
 
 s.t. NCC2_TotalAnnualMinNewCapacityConstraint{r in REGION, t in TECHNOLOGY, y in YEAR:
      TotalAnnualMinCapacityInvestment[r,t,y] > 0}:
     NewCapacity[r,t,y] >= TotalAnnualMinCapacityInvestment[r,t,y];
 
-s.t. TCC1_TotalAnnualMaxCapacityConstraint{r in REGION, t in TECHNOLOGY, y in YEAR}:
+s.t. TCC1_TotalAnnualMaxCapacityConstraint{r in REGION, t in TECHNOLOGY, y in YEAR:
+     TotalAnnualMaxCapacity[r,t,y] <> -1}:
     (sum{yy in YEAR: y-yy < OperationalLife[r,t] && y-yy>=0} NewCapacity[r,t,yy])
     + ResidualCapacity[r,t,y]
     <= TotalAnnualMaxCapacity[r,t,y];
@@ -709,12 +713,14 @@ s.t. E5_EmissionsPenaltyByTechnology{r in REGION, t in TECHNOLOGY, y in YEAR}:
     = TechnologyEmissionsPenalty[r,t,y];
 
 # E8: Annual emission limit
-s.t. E8_AnnualEmissionsLimit{r in REGION, e in EMISSION, y in YEAR}:
+s.t. E8_AnnualEmissionsLimit{r in REGION, e in EMISSION, y in YEAR:
+     AnnualEmissionLimit[r,e,y] <> -1}:
     sum{t in TECHNOLOGY} AnnualTechnologyEmission[r,t,e,y]
     <= AnnualEmissionLimit[r,e,y];
 
 # E9: Model period emission limit
-s.t. E9_ModelPeriodEmissionsLimit{r in REGION, e in EMISSION}:
+s.t. E9_ModelPeriodEmissionsLimit{r in REGION, e in EMISSION:
+     ModelPeriodEmissionLimit[r,e] <> -1}:
     sum{t in TECHNOLOGY, y in YEAR} AnnualTechnologyEmission[r,t,e,y]
     <= ModelPeriodEmissionLimit[r,e];
 
